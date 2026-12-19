@@ -28,6 +28,7 @@ void prioritize(std::vector<Job>& jobs) {
 
 void consider_job(const Job& job, Plan& plan, Diagnostics diagnostics) {
     const int sheets = required_sheets(job);
+    log_event(diagnostics, "DEBUG", "job_considered", job.id, std::string("priority=") + (job.priority == Priority::urgent ? "urgent" : "normal") + " sheets=" + std::to_string(sheets) + " remaining_sheets=" + std::to_string(plan.remaining_sheets));
     if (sheets > plan.remaining_sheets) {
         plan.deferred.push_back(job.id);
         log_event(diagnostics, "INFO", "job_deferred", job.id, "reason=budget");
